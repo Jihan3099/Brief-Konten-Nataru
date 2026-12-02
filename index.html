@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief Konten Nataru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rapi dan tenang, dokumen kerja untuk atasan
+   IDEA: map brief: daftar isi di atas, satu kartu per brief
+   PICTURE: tidak ada gambar; struktur yang jelas adalah isinya
+   COLOUR and TYPE: putih/arang, satu aksen hijau daun; Instrument Sans
+   LAYOUT: kolom tunggal 820px, navigasi brief di atas, kartu bertumpuk */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#151614);--card:light-dark(#ffffff,#1e201d);--ink:light-dark(#1d1f1c,#ecebe6);--soft:light-dark(#5d625a,#a9ada4);--line:light-dark(#e3e1da,#30332e);--acc:light-dark(#2f7a4a,#7cc79a);--chip:light-dark(#eef4ef,#22302a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+header{padding:48px 0 20px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--soft);margin:0;font-size:17px}
+.by{font-size:14px;color:var(--soft);margin-top:14px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500;min-height:36px}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+main{padding:24px 0 64px;display:grid;gap:24px}
+.brief{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,32px)}
+.kind{font-size:13px;font-weight:600;color:var(--acc);margin:0 0 6px}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.15;margin:0 0 14px;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px 24px;margin:0 0 20px;padding:14px 16px;background:var(--chip);border-radius:8px}
+.facts div{font-size:14.5px}.facts dt{font-size:12.5px;color:var(--soft);font-weight:600}.facts dd{margin:0}
+h3{font-size:16px;margin:22px 0 8px}
+ol.s{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:n}
+ol.s li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:10px}
+ol.s li::before{content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--chip);color:var(--acc);font-weight:700;font-size:13.5px;display:grid;place-items:center}
+ol.s b{display:block}
+ol.s span{color:var(--soft);font-size:15px}
+ul{margin:0;padding-left:20px}ul li{margin:3px 0}
+.cap{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;white-space:pre-line;font-size:15px}
+.copy{position:absolute;top:8px;right:8px;font:600 13px inherit;font-family:inherit;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 12px;min-height:34px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gd{background:var(--chip);border-radius:8px;padding:12px 16px 12px 34px;font-size:15px}
+.general{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,32px)}
+.refl{font-size:14.5px;color:var(--soft)}.refl a,.pins a{color:var(--acc)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;margin-top:16px}
+.box{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.box h4{margin:0 0 10px;font-size:15px;color:var(--acc)}
+.row{display:grid;grid-template-columns:84px 1fr;gap:10px;font-size:14.5px;line-height:1.45;padding:6px 0;border-top:1px dashed var(--line)}
+.k{font-size:12.5px;font-weight:700;color:var(--soft);padding-top:2px}
+.tx{font-weight:600}
+.pins{display:flex;flex-wrap:wrap;gap:6px 12px}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:2px}}
+.page{display:none}.page.on{display:block}
+.scroll a.on{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#111)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pager button{font:600 15px inherit;font-family:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer}
+.pager button:hover,.pager button:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+.pager button:disabled{opacity:.35;cursor:default}
+#pos{font-size:14px;color:var(--soft)}
+html{scroll-behavior:auto}
+.note{font-size:14.5px;color:var(--soft);border-left:0;margin-top:16px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px}
+code{font-size:13.5px;background:var(--chip);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+footer{color:var(--soft);font-size:13.5px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<h1>Brief konten Nataru 2026/2027</h1>
+<p class="lead">Lima brief carousel Instagram untuk libur Natal dan Tahun Baru: dua untuk informasi Surat Edaran, satu kolaborasi dengan DLH Malang, dan dua konten bergaya sarkas halus.</p>
+<p class="by">Disusun oleh Jihan, TA KIE WCC · 1 Desember 2026</p>
+</header>
+</div>
+<nav aria-label="Daftar brief"><div class="w scroll">
+<a href="#desainer">Untuk desainer</a>
+<a href="#berat">1. Berat banget, sumpah</a>
+<a href="#koper">2. Koper udah siap</a>
+<a href="#ngalam">3. OTW Ngalam</a>
+<a href="#ootd">4. OOTD tahun baru</a>
+<a href="#kembang">5. Kembang api 5 menit</a>
+</div></nav>
+<div class="w"><main style="padding-top:24px;display:grid;gap:20px">
+<section class="general page" id="desainer" aria-labelledby="h-desainer">
+<p class="kind">Berlaku untuk semua brief</p>
+<h2 id="h-desainer">Ketentuan umum untuk desainer grafis</h2>
+<ul>
+<li>Format carousel Instagram 1080×1350 px, ruang aman 80 px dari setiap tepi untuk teks dan logo.</li>
+<li>Teks di slide memakai kalimat persis seperti di alur slide. Kalau perlu dipersingkat, konfirmasi dulu ke PIC.</li>
+<li>Ukuran teks paling kecil 28 px supaya terbaca di HP. Kontras teks dan latar harus jelas.</li>
+<li>Foto talent memakai foto sungguhan, bukan ilustrasi AI. Pastikan ada izin penggunaan foto.</li>
+<li>Logo: sesuaikan dengan akun yang menayangkan (KLH/BPLH, Puspes, atau mitra kolaborasi).</li>
+<li>Kirim: PNG per slide berurutan (01, 02, dst.), file kerja (Canva, PSD, atau AI), dan satu versi Story 1080×1920 untuk slide cover.</li>
+<li>Tenggat draf pertama: [isi tanggal]. PIC: Jihan, TA KIE WCC.</li>
+</ul>
+</section>
+<div id="list"></div>
+<div class="pager"><button type="button" id="prev">← Sebelumnya</button><span id="pos"></span><button type="button" id="next">Berikutnya →</button></div>
+</main>
+<footer>Nomor, judul, dan isi Surat Edaran Nataru 2026/2027 masih dikosongkan sampai SE final diterima. Ukuran semua carousel 1080×1350.</footer>
+</div>
+
+<script>
+{
+const PIN="https://www.pinterest.com/search/pins/?q=";
+const B=[{"id": "berat", "kind": "Informasi Surat Edaran · Puspes KLH", "title": "“Berat banget, sumpah…”", "facts": [["Akun", "Puspes KLH"], ["Audiens", "Masyarakat umum yang libur Nataru"], ["Mekanisme", "Tarik tambang, tali menyambung antarslide"], ["Jumlah slide", "9"]], "idea": "Satu staf menarik tali tambang. Makin digeser, makin banyak orang ikut menarik. Ujung talinya ternyata gunungan sampah libur tahun lalu, lalu masuk ke Surat Edaran.", "ref": [["Postingan @fumas_jakarta94 (tarik tambang)", "https://www.instagram.com/p/DgV7T4JEoEh/"]], "slides": [{"t": ["BERAT BANGET, SUMPAH…", "Tombol: Geser, bantuin →"], "l": "Logo KLH/BPLH dan Puspes kecil di atas tengah. Headline 2 baris di kiri atas, besar. Tokoh di kiri-tengah, badan miring ke kanan. Tali keluar di tepi kanan. Tombol pill di kanan tengah, di atas tali. Footer handle di bawah.", "v": "Staf KLH berseragam menarik tali sekuat tenaga, badan miring ke belakang, muka merah menahan berat. Latar polos warna brand.", "r": ["tug of war photoshoot pose", "bold condensed typography instagram"]}, {"t": ["Kok makin berat?!", "Tombol: Dikit lagi →"], "l": "Teks di kiri atas. Tali masuk dari tepi kiri dan keluar di tepi kanan, posisinya sejajar dengan slide 1. Tiga atau empat tokoh berjajar di sepanjang tali.", "v": "Pemudik berransel, ibu-ibu, dan bapak bertopi Santa ikut menarik. Semua ngos-ngosan dan berkeringat.", "r": ["seamless instagram carousel", "group tug of war funny"]}, {"t": ["Ternyata… sampah libur tahun lalu 😭"], "l": "Tali masuk dari kiri. Gunungan sampah memenuhi dua pertiga kanan slide. Teks di atas, rata kiri.", "v": "Gunungan kantong sampah hitam bermata boneka yang terlihat santai, berisi botol, gelas plastik, dan bekas terompet.", "r": ["googly eyes trash bag", "funny reveal carousel instagram"]}, {"t": ["Biar tahun ini nggak seberat ini,", "ada Surat Edaran Menteri LH-nya!"], "l": "Teks 2 baris di atas tengah. Tokoh di tengah memegang dokumen SE menghadap kamera. Judul SE terbaca di dokumen.", "v": "Staf KLH mengelap keringat sambil tersenyum lega memegang dokumen SE.", "r": ["person holding document announcement instagram"]}, {"t": ["Judul poin SE (1 kalimat pendek)", "Penjelasan maksimal 2 baris"], "l": "Template yang sama untuk slide 5–8. Judul poin di atas, penjelasan di bawahnya. Ilustrasi kantong sampah di kanan bawah.", "v": "Satu poin SE per slide. Kantong sampah bermata boneka di pojok makin kecil di setiap slide.", "r": ["minimalist tips carousel instagram"]}, {"t": ["Ditarik bareng, jadi ringan.", "Selamat Natal & Tahun Baru!"], "l": "Teks di atas tengah. Semua tokoh berjajar di bawah. Logo di bawah tengah.", "v": "Semua tokoh duduk lega di samping satu kantong sampah kecil yang tersenyum.", "r": ["group photo christmas new year instagram"]}], "cap": "BERAT BANGET, SUMPAH… 😮‍💨\n\nKami kira narik apaan, ternyata sampah libur tahun lalu yang masih numpuk! Biar Nataru tahun ini nggak seberat itu, Menteri LH menerbitkan Surat Edaran Nomor [..] Tahun 2026 tentang [judul SE].\n\nGeser sampai habis, terus bantuin kurangi sampahnya ya! 👉\n\n#NataruMinimSampah #KLHBPLH #PilahDariRumah", "gd": ["Slide 1–3 dikerjakan sebagai satu kanvas 3240×1350 lalu dipotong tiga; tali harus menyambung tepat di garis potong.", "Semua tokoh difoto dengan arah cahaya dan sudut yang sama, lalu di-cutout.", "Headline font kondensasi tebal (contoh: Anton atau Bebas Neue), satu kata diberi warna aksen.", "Aset: foto staf pose menarik tali, 3–4 penarik tambahan, gunungan kantong sampah bermata boneka."], "todo": "Nomor, judul, dan poin SE dari dokumen final."}, {"id": "koper", "kind": "Informasi Surat Edaran · Puspes KLH", "title": "“Koper udah siap, kantong sampah udah?”", "facts": [["Akun", "Puspes KLH"], ["Audiens", "Pemudik, wisatawan, keluarga"], ["Mekanisme", "Cover hook dengan tombol geser"], ["Jumlah slide", "Cover + isi SE + penutup"]], "idea": "Cover yang heboh dan santai untuk menghentikan scroll. Cover tidak memuat informasi; isi SE ada di slide berikutnya.", "ref": [["Postingan @annur2malang (cover + tombol geser)", "https://www.instagram.com/p/DfyO7-kGT4N/"]], "slides": [{"t": ["KOPER UDAH SIAP,", "KANTONG SAMPAH UDAH?", "Tombol: Geser dulu »", "Label: Info SE Nataru 2026/2027"], "l": "Logo di atas tengah. Headline 2 baris di sepertiga atas, miring 5–8°. Tokoh di tengah-bawah, setengah badan sampai seluruh badan. Tombol pill di kanan tengah. Label kecil di pojok kiri bawah.", "v": "Tokoh berekspresi girang atau kaget menarik koper, memakai topi Santa kecil. Aksen kembang api dan angka 2027 tipis di latar.", "r": ["bold typography instagram cover", "event announcement instagram people cutout"]}, {"t": ["Judul poin SE", "Penjelasan maksimal 2 baris"], "l": "Satu poin per slide. Judul di atas, penjelasan di bawah, ikon di tengah atau kanan bawah.", "v": "Latar polos warna brand, ikon sederhana (tumbler, tas belanja, tempat sampah terpilah).", "r": ["minimalist tips carousel instagram"]}, {"t": ["Ajakan singkat", "Selamat Natal & Tahun Baru!"], "l": "Teks di tengah. Logo KLH/BPLH dan Puspes di bawah.", "v": "Tokoh cover melambai sambil membawa koper dan tas belanja.", "r": ["christmas new year instagram post minimalist"]}], "cap": "KOPER UDAH SIAP, KANTONG SAMPAH UDAH? 🧳🎄\n\nSebelum berangkat mudik atau jalan-jalan, ada pesan penting dari Menteri Lingkungan Hidup lewat Surat Edaran Nomor [..] Tahun 2026 tentang [judul SE]. Intinya, liburan tetap seru tanpa nambah tumpukan sampah.\n\nGeser slide sebelah untuk lihat apa saja yang bisa kita lakukan! 👉\n\n#NataruMinimSampah #KLHBPLH #PilahDariRumah #LiburanTanpaSampah", "gd": ["Headline dengan outline atau bayangan supaya terasa 3D, satu kata kunci diberi warna aksen.", "Slide isi SE pakai template yang sama dengan brief 1 bila keduanya dijalankan."], "todo": "Pilih antara brief 1 dan 2 untuk SE, atau jalankan keduanya di waktu berbeda."}, {"id": "ngalam", "kind": "Kolaborasi · DLH Malang", "title": "“OTW Ngalam? Cek ini dulu, Sam!”", "facts": [["Akun", "[akun kita] × DLH Malang"], ["Audiens", "Wisatawan Nataru ke Malang dan warga lokal"], ["Mekanisme", "Cover hook dengan tombol geser"], ["Jumlah slide", "6"]], "idea": "Mengingatkan pengunjung tempat wisata Malang soal sampah. Boso walikan dipakai secukupnya: Ngalam (Malang), Sam (mas), Nawak (kawan).", "ref": [["Postingan @annur2malang (cover + tombol geser)", "https://www.instagram.com/p/DfyO7-kGT4N/"]], "slides": [{"t": ["OTW NGALAM?", "CEK INI DULU, SAM!", "Tombol: Geser dulu, Sam »"], "l": "Dua logo sejajar di atas tengah. Headline 2 baris di sepertiga atas, miring. Tokoh di tengah-bawah. Tombol pill di kanan tengah.", "v": "Tokoh siap wisata dengan jaket tebal dan ransel, ekspresi girang. Latar ikon Malang dibuat agak buram.", "r": ["travel instagram post person cutout", "bold typography instagram cover"]}, {"t": ["Bawa wadah sendiri", "Tumbler, kotak makan, dan tas belanja buat jajan di tempat wisata."], "l": "Judul di atas, penjelasan di bawahnya. Foto atau ikon barang di tengah bawah.", "v": "Flatlay tumbler, kotak makan, dan tas kain.", "r": ["flatlay reusable items instagram"]}, {"t": ["Pilah sebelum buang", "Sisa makanan dan plastik dipisah, ya."], "l": "Judul di atas. Dua tempat sampah berdampingan di bawah.", "v": "Tempat sampah organik dan anorganik dengan label jelas.", "r": ["waste sorting infographic instagram"]}, {"t": ["Nggak nemu tempat sampah? Kantongi dulu", "Simpan di tas sampai ketemu tempatnya."], "l": "Judul 2 baris di atas. Tokoh di tengah bawah.", "v": "Tokoh memasukkan bungkus jajan ke kantong ransel.", "r": ["person putting trash in bag illustration"]}, {"t": ["Jangan buang ke sungai, coban, atau pantai"], "l": "Teks besar di tengah atas. Foto alam di setengah bawah.", "v": "Foto coban atau pantai selatan Malang yang bersih.", "r": ["clean nature instagram post text overlay"]}, {"t": ["Malang tetap asri, liburan tetap seru.", "Selamat Natal & Tahun Baru!"], "l": "Teks di tengah. Dua logo kolaborasi di bawah.", "v": "Tokoh cover melambai dengan latar ikon Malang.", "r": ["collaboration instagram post closing"]}], "cap": "OTW NGALAM? CEK INI DULU, SAM! 🏍️💨\n\nLibur Nataru waktunya jalan-jalan ke Ngalam: nongkrong di alun-alun, foto di kampung warna-warni, sampai main ke coban dan pantai. Biar tempat wisatanya tetap enak dikunjungi, yuk sampah sendiri dibawa dan dibuang di tempatnya.\n\nGeser slide sebelah untuk tips liburan minim sampah, Nawak! 👉\n\nKolaborasi bareng @[akun DLH Malang]\n#LiburanMinimSampah #NataruMinimSampah #MalangAsri #PilahDariRumah", "gd": ["Logo akun kita dan DLH Malang ukuran setara.", "Aset: foto talent siap wisata, foto lokasi wisata Malang dari DLH Malang supaya sesuai wilayahnya."], "todo": "DLH Kota Malang, Kabupaten Malang, atau Kota Batu? Lokasi di latar dan caption menyesuaikan. Juga akun yang memposting."}, {"id": "ootd", "kind": "Sarkas halus · gaya kolase scrapbook", "title": "“OOTD tahun baru udah cakep*”", "facts": [["Catatan bintang", "*sayang latarnya tumpukan sampah"], ["Teks gema", "“geser dikit dong, ada sampah”"], ["Pesan", "Jaga spot foto dan tempat wisata tetap bersih"], ["Tayang", "Menjelang libur Nataru"]], "idea": "Headline sarkas di kertas sobek, catatan bintang yang membelokkan makna, satu kalimat diulang berwarna-warni di sekitar tokoh.", "ref": [["Postingan @ceritanupi (kolase sarkas)", "https://www.instagram.com/p/DgR9J17GOUM/"]], "slides": [{"t": ["OOTD tahun baru udah cakep*", "*sayang latarnya tumpukan sampah", "Teks gema: geser dikit dong, ada sampah"], "l": "Headline di kertas sobek di atas tengah. Catatan bintang kecil di kanan bawah headline. Tokoh di tengah. Teks gema 6–8 kali tersebar miring di kanan dan bawah tokoh, tidak menutupi wajah.", "v": "Tokoh berpose ala model dengan outfit tahun baru (kacamata, glitter, topi pesta) di spot foto. Tumpukan gelas plastik dan kresek terlihat di belakangnya.", "r": ["scrapbook instagram carousel", "torn paper headline design"]}, {"t": ["Udah coba 20 angle,", "sampahnya tetap ikut ke-frame"], "l": "Teks di kertas sobek di atas. Grid 2×2 foto di bawah, sedikit miring seperti ditempel.", "v": "Empat foto tokoh dengan pose berbeda. Sampah di tiap foto dilingkari spidol merah.", "r": ["photo grid collage scrapbook", "red marker circle photo"]}, {"t": ["Spot foto yang bagus itu…", "yang bersih"], "l": "Teks di atas. Dua polaroid berdampingan di bawah, label \"sebelum\" dan \"sesudah\" tulisan tangan.", "v": "Foto tempat yang sama dalam kondisi penuh sampah dan bersih.", "r": ["before after polaroid collage"]}, {"t": ["Biar feed-mu aman", "Bawa tumbler dan kotak makan · Kantongi dulu sampahmu · Pilah sebelum buang · Jangan tinggalkan atribut foto"], "l": "Judul di kertas sobek di atas. Empat tips seperti catatan tempel atau checklist tulisan tangan.", "v": "Kertas catatan, selotip, dan stiker centang.", "r": ["handwritten checklist scrapbook aesthetic"]}, {"t": ["Biar yang viral OOTD-mu,", "bukan sampahmu."], "l": "Teks di kertas sobek di atas. Tokoh di tengah bawah.", "v": "Tokoh berpose di spot yang sudah bersih dengan senyum puas.", "r": ["collage aesthetic instagram post"]}], "cap": "OOTD tahun baru udah siap, spot foto udah dipilih… eh, kok ada sampah ikut ke-frame? 😭📸\n\nSpot foto paling cakep itu yang bersih. Libur Nataru ini, yuk bawa pulang sampahmu sendiri dan buang di tempatnya. Feed aman, tempat wisata juga aman.\n\n#NataruMinimSampah #LiburanTanpaSampah #PilahDariRumah", "gd": ["Tekstur kertas dan grain di seluruh slide, ditambah stiker, selotip, bintang.", "Headline font serif tebal (contoh: DM Serif Display) di kertas sobek oranye bata. Catatan bintang font mesin tik (contoh: Special Elite).", "Teks gema warna biru, merah, kuning, ungu.", "Aset: foto talent OOTD di spot foto, foto spot yang sama kotor dan bersih."], "todo": "Kadar sarkas menyesuaikan akun yang menayangkan."}, {"id": "kembang", "kind": "Sarkas halus · gaya kolase scrapbook", "title": "“Kembang apinya 5 menit, sampahnya nginep berbulan-bulan*”", "facts": [["Catatan bintang", "*di jalan, di got, di TPA"], ["Teks gema", "“nginep nginep nginep”"], ["Pesan", "Sampah malam tahun baru tidak hilang saat acara selesai"], ["Tayang", "29–31 Desember"]], "idea": "Gaya kolase yang sama dengan brief 4, dengan palet malam. Bisa dijadikan satu seri.", "ref": [["Postingan @ceritanupi (kolase sarkas)", "https://www.instagram.com/p/DgR9J17GOUM/"]], "slides": [{"t": ["Kembang apinya 5 menit,", "sampahnya nginep berbulan-bulan*", "*di jalan, di got, di TPA", "Teks gema: nginep nginep nginep"], "l": "Headline 2 baris di kertas sobek di atas. Catatan bintang kecil di bawah kanan headline. Tokoh di tengah. Teks gema tersebar miring di sekitar tokoh.", "v": "Tokoh tersenyum polos memegang kembang api tangan yang menyala, langit malam dengan kembang api.", "r": ["grainy collage poster night", "scrapbook instagram carousel"]}, {"t": ["Pagi tanggal 1, pestanya udah bubar.", "Sampahnya? Masih di sini."], "l": "Teks di kertas sobek di atas. Kolase 3–4 foto di bawah, saling tumpang tindih.", "v": "Foto jalan dan lapangan pagi hari penuh bekas kembang api, terompet, gelas plastik.", "r": ["photo collage scrapbook layout"]}, {"t": ["Daftar tamu yang nggak mau pulang", "Bekas kembang api · Terompet · Gelas & botol plastik · Bungkus jajan & kresek"], "l": "Judul di atas. Empat foto ditempel seperti foto tamu, masing-masing dengan label nama di bawahnya dan stempel merah miring.", "v": "Foto satuan tiap jenis sampah, stempel merah \"BELUM PULANG\".", "r": ["guest list scrapbook polaroid", "red stamp graphic design"]}, {"t": ["Biar sampahnya nggak nginep", "Bawa botol dan kantong sendiri · Buang bekas kembang api, jangan dibakar · Pilah sisa makanan · Tempat sampah penuh? Bawa pulang dulu"], "l": "Judul di kertas sobek di atas. Empat tips sebagai catatan tempel.", "v": "Kertas catatan, selotip, stiker bintang.", "r": ["handwritten checklist scrapbook aesthetic"]}, {"t": ["Yang boleh nginep", "cuma kenangan tahun baru."], "l": "Teks di kertas sobek di atas. Tokoh di tengah bawah.", "v": "Tokoh membawa kantong sampah kecil sambil melambai, jalan bersih di pagi hari.", "r": ["collage aesthetic instagram post"]}], "cap": "Kembang apinya cuma sebentar, tapi sampahnya betah banget nginep 🎆🗑️\n\nMalam tahun baru boleh meriah, asal paginya nggak ninggalin “tamu” yang nggak mau pulang. Bawa wadah sendiri, buang sampah di tempatnya, dan jangan bakar sisa kembang api ya.\n\n#NataruMinimSampah #TahunBaruTanpaSampah #PilahDariRumah", "gd": ["Sama dengan brief 4, palet malam.", "Aset: foto talent dengan kembang api tangan, foto jalan setelah malam tahun baru, foto satuan bekas kembang api, terompet, gelas plastik, kresek."], "todo": "Jalankan bersama brief 4 sebagai seri, atau pilih satu."}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('list').innerHTML=B.map((b,i)=>`
+<section class="brief page" id="${b.id}" aria-labelledby="h-${b.id}">
+<p class="kind">Brief ${i+1} · ${esc(b.kind)}</p>
+<h2 id="h-${b.id}">${esc(b.title)}</h2>
+<dl class="facts">${b.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+<p>${esc(b.idea)}</p>
+<p class="refl">Referensi utama: ${b.ref.map(r=>`<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(' · ')}</p>
+<div class="boxes">${b.slides.map((x,j)=>`<article class="box"><h4>Slide ${j+1}</h4>
+<div class="row"><span class="k">Tulisan</span><div>${x.t.map(t=>`<div class="tx">${esc(t)}</div>`).join('')}</div></div>
+<div class="row"><span class="k">Peletakan</span><div>${esc(x.l)}</div></div>
+<div class="row"><span class="k">Visual</span><div>${esc(x.v)}</div></div>
+<div class="row"><span class="k">Referensi</span><div class="pins">${x.r.map(k=>`<a href="${PIN+encodeURIComponent(k)}" target="_blank" rel="noopener">${esc(k)} ↗</a>`).join('')}</div></div>
+</article>`).join('')}</div>
+<h3>Untuk desainer grafis</h3>
+<ul class="gd">${b.gd.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>
+<h3>Caption</h3>
+<div class="cap"><button class="copy" type="button" data-i="${i}">Salin</button>${esc(b.cap)}</div>
+<p class="note"><b>Perlu dikonfirmasi:</b> ${esc(b.todo)}</p>
+</section>`).join('');
+const P=['desainer',...B.map(b=>b.id)];
+const show=id=>{if(!P.includes(id))id=P[0];document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('nav .scroll a').forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});const i=P.indexOf(id);document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===P.length-1;document.getElementById('pos').textContent='Halaman '+(i+1)+' dari '+P.length;window.scrollTo(0,0)};
+const go=d=>{const i=P.indexOf(location.hash.slice(1));const j=Math.min(P.length-1,Math.max(0,(i<0?0:i)+d));location.hash=P[j]};
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+document.getElementById('list').addEventListener('click',e=>{const t=e.target.closest('.copy');if(!t)return;navigator.clipboard.writeText(B[+t.dataset.i].cap).then(()=>{t.textContent='Tersalin';setTimeout(()=>t.textContent='Salin',1500)}).catch(()=>{t.textContent='Gagal, salin manual'})});
+}
+</script>
+</body>
+</html>
